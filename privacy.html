@@ -151,6 +151,9 @@
         <p class="hero-sub">
           SecLevel Guard by LotusGuard Labs runs 100% inside Atlassian Forge (<code>nodejs24.x</code>, <code>arm64</code>, <code>512 MB</code>). No customer data ever leaves Atlassian infrastructure, and no personal data is persisted in app storage or audit logs.
         </p>
+        <p class="hero-sub" style="margin-top:12px;font-size:13px;color:var(--ink-muted);">
+          Effective Date: <code>2026-12-26</code> &middot; Vendor: <strong>LotusGuard Labs</strong> &middot; Governing Jurisdiction: <strong>Japan</strong>
+        </p>
         <div class="hero-actions">
           <a href="#scopes" class="pill pill-dark">View 5 Minimal Scopes</a>
           <a href="#disclosure" class="pill pill-outline">Vulnerability Disclosure</a>
@@ -317,7 +320,7 @@
           <li><strong>Fail-Closed Corrupt Config:</strong> If KVS config is unreadable or malformed for a whitelisted project, triggers skip updates safely and the Workflow Validator fails closed.</li>
           <li><strong>Self-Update Loop Defense:</strong> Enforced by manifest <code>filter.ignoreSelf: true</code>, equality short-circuiting (<code>NOOP_MATCHED</code>), and per-issue cooldown (<code>cd:i:{iid}</code>).</li>
           <li><strong>Optional UIM Independence:</strong> Core defense (Trigger + Workflow Validator) operates at 100% effectiveness even when optional UI Modifications are turned OFF.</li>
-          <li><strong>Standard Standalone MVP Terms:</strong> Free for 1–10 Jira users, free in Jira Cloud Sandboxes, 30-day evaluation trial for 11+ users. Provided by LotusGuard Labs under Atlassian Marketplace standard terms.</li>
+          <li><strong>Free Initial Release Terms:</strong> SecLevel Guard is provided free of charge on Atlassian Marketplace (Production and Sandbox Jira Cloud sites) by LotusGuard Labs (Japan) under Atlassian Marketplace standard terms. Any future paid editions will be announced in advance.</li>
         </ul>
 
         <div id="dpa" class="note-box">
@@ -325,7 +328,7 @@
         </div>
 
         <div id="disclosure" class="note-box">
-          <strong>Vulnerability Disclosure &amp; Privacy Inquiries:</strong> Please report security issues or privacy inquiries via our Support page (<a href="support.html" style="text-decoration:underline;">support.html</a>). Do not send issue summaries, descriptions, personal emails, or API tokens. For immediate customer self-service mitigation, disable the <strong>Global Master Switch (<code>wl:v1.en</code>)</strong> inside the SecLevel Guard Admin Page.
+          <strong>Vulnerability Disclosure &amp; Privacy Inquiries:</strong> Please report security issues or privacy inquiries to <a href="mailto:lotus.guardlabs@gmail.com" style="text-decoration:underline;">lotus.guardlabs@gmail.com</a> (also see <a href="support.html" style="text-decoration:underline;">support.html</a>). Confidential security vulnerability reports are acknowledged within <strong>48 hours</strong>. Do not send issue summaries, descriptions, personal emails, or API tokens. For immediate customer self-service mitigation, disable the <strong>Global Master Switch (<code>wl:v1.en</code>)</strong> inside the SecLevel Guard Admin Page.
         </div>
       </div>
     </section>
