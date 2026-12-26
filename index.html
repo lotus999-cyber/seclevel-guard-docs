@@ -1066,7 +1066,7 @@
     <!-- Hero -->
     <section id="overview" class="hero">
       <div class="container">
-        <span class="version-tag">v2.0.0 &middot; Standard MVP</span>
+        <span class="version-tag">v2.1.0 &middot; Standard MVP</span>
 
         <h1 class="hero-title">
           <span class="hero-line-mask"><span class="hero-line line-1">Enterprise-Grade Security</span></span>
@@ -1333,6 +1333,55 @@
             </div>
             <span class="control-row-rule" aria-hidden="true"></span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Not Just Jira Automation? -->
+    <section class="band-white" aria-labelledby="comparison-heading" style="border-bottom: 1px solid var(--rule-light);">
+      <div class="container">
+        <h2 id="comparison-heading" class="section-heading">Why Not Just Jira Automation?</h2>
+        <p class="section-intro intro-460">
+          Built specifically for security failure modes that generic automation rules miss.
+        </p>
+
+        <div class="scope-table-wrap">
+          <table class="scope-table" aria-label="Failure-Mode Comparison">
+            <thead>
+              <tr>
+                <th scope="col">FAILURE MODE</th>
+                <th scope="col" style="text-align:left;color:var(--ink-table-head);">MANUAL / JIRA AUTOMATION</th>
+                <th scope="col" style="text-align:left;color:var(--ink-primary);">SECLEVEL GUARD</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="scope-row">
+                <td style="font-family:inherit;font-weight:500;">Notification Leak</td>
+                <td style="color:var(--ink-body);padding-right:16px;">Async rules leave unset issues exposed until execution completes</td>
+                <td style="text-align:left;">Pair with Fail-Closed default scheme; deterministic reallocation</td>
+              </tr>
+              <tr class="scope-row">
+                <td style="font-family:inherit;font-weight:500;">Accidental Downgrade</td>
+                <td style="color:var(--ink-body);padding-right:16px;">Generic field updates can weaken an already strict level</td>
+                <td style="text-align:left;">Anti-downgrade guard (<code>ow: false</code>) protects stricter levels</td>
+              </tr>
+              <tr class="scope-row">
+                <td style="font-family:inherit;font-weight:500;">Infinite Loops</td>
+                <td style="color:var(--ink-body);padding-right:16px;">Self-updates can re-trigger rules and exhaust quotas</td>
+                <td style="text-align:left;">3-layer defense: <code>ignoreSelf</code>, <code>NOOP_MATCHED</code>, and cooldown</td>
+              </tr>
+              <tr class="scope-row">
+                <td style="font-family:inherit;font-weight:500;">Transition Bypass</td>
+                <td style="color:var(--ink-body);padding-right:16px;">Cannot synchronously block workflow transitions</td>
+                <td style="text-align:left;">Synchronous Workflow Validator blocks with clear remediation</td>
+              </tr>
+              <tr class="scope-row">
+                <td style="font-family:inherit;font-weight:500;">Egress &amp; PII Risk</td>
+                <td style="color:var(--ink-body);padding-right:16px;">Webhooks/scripts leave Atlassian; logs risk storing PII</td>
+                <td style="text-align:left;">Runs on Atlassian (Zero Egress) + 10-key Zero-PII audit allowlist</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>

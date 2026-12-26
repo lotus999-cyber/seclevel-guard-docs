@@ -152,7 +152,7 @@
       <div class="container">
         <h2 class="section-heading">4-Step Fail-Closed Setup</h2>
         <p class="section-intro">
-          Jira Issue Security Schemes are supported on <strong>company-managed</strong> projects. Team-managed projects are flagged automatically as <code>TEAM_MANAGED_UNSUPPORTED</code> in Health diagnostics.
+          Jira Issue Security Schemes are supported on <strong>company-managed</strong> projects. Team-managed projects are proactively labeled <code>[Team-managed — Unsupported]</code> in project selectors and flagged as <code>TEAM_MANAGED_UNSUPPORTED</code> in Health diagnostics.
         </p>
 
         <div class="steps-grid">
@@ -185,13 +185,53 @@
             <h3 class="step-title">4. Attach the Workflow Validator</h3>
             <p class="step-body">
               In <strong>Project Settings &rarr; Workflows</strong>, edit target transitions and add validator <strong>SecLevel Guard Security Level Validator</strong>, then publish the workflow. Unset or under-classified issues are blocked synchronously with:<br>
-              <code>Security level must be at least "Confidential" (rule: r-conf-guard).</code>
+              <code>Security level must be at least "Confidential" (rule: r-conf-guard). Update the Issue Security Level field to "Confidential" or stricter, or ask your Jira Project Admin to grant Set Issue Security.</code>
             </p>
           </article>
         </div>
 
         <div id="uim-off" class="note-box">
           <strong>UIM-OFF Defense Guarantee:</strong> The optional UI Modifications layer (<code>uim</code>) only assists create-issue form display and is <strong>OFF by default</strong>. Core enforcement — Issue Event Triggers (<code>created</code> / <code>updated</code>), Anti-Downgrade Protection, and the synchronous Workflow Validator — runs at 100% effectiveness even when UIM is turned OFF.
+        </div>
+
+        <h3 style="margin-top:48px;font-size:22px;line-height:28px;font-weight:500;">When a Workflow Transition Is Blocked (Self-Service Remediation)</h3>
+        <div class="scope-table-wrap">
+          <table class="scope-table" aria-label="Blocked Transition Remediation">
+            <thead>
+              <tr>
+                <th>Block Reason</th>
+                <th>Why It Stopped</th>
+                <th>Who Can Resolve</th>
+                <th>How to Unblock</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Rule Minimum Not Met</strong></td>
+                <td>Current security level is unset or looser than matched rule</td>
+                <td>Issue User / Project Admin</td>
+                <td>Set the Security Level field to the named level (or stricter), or ask Project Admin for <code>Set Issue Security</code></td>
+              </tr>
+              <tr>
+                <td><strong>Project Config Missing / Corrupt</strong></td>
+                <td>Project is whitelisted, but <code>cfg:p:{pid}</code> is missing or invalid (Fail-Closed)</td>
+                <td>Jira Administrator</td>
+                <td>Open <strong>Rules &amp; Dry-Run</strong> and save config, or toggle <strong>Master Switch</strong> OFF</td>
+              </tr>
+              <tr>
+                <td><strong>Global Config Corrupt</strong></td>
+                <td><code>wl:v1</code> is missing or corrupted (Fail-Closed)</td>
+                <td>Jira Administrator</td>
+                <td>Open <strong>Dashboard &amp; Health</strong> and save Whitelist (or toggle Master Switch OFF)</td>
+              </tr>
+              <tr>
+                <td><strong>Group Verification Failed</strong></td>
+                <td>Transient Jira API error reading actor groups for a <code>grp</code> rule</td>
+                <td>Issue User / Jira Admin</td>
+                <td>Retry the transition shortly; if persistent, check <strong>Dashboard &amp; Health</strong></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>

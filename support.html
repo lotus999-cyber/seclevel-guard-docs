@@ -257,7 +257,50 @@
 
     <section id="intake" class="band-white">
       <div class="container">
-        <h2 class="section-heading">Privacy Notice &amp; Non-PII Bug Report Checklist</h2>
+        <h2 class="section-heading">When a Transition Is Blocked (Self-Service Unblock Guide)</h2>
+        <p class="section-intro">
+          SecLevel Guard uses a <strong>Fail-Closed</strong> workflow validator. Before opening a support ticket, check who can resolve the block below:
+        </p>
+        <div class="scope-table-wrap">
+          <table class="scope-table" aria-label="Self-Service Unblock Guide">
+            <thead>
+              <tr>
+                <th>Block Message</th>
+                <th>Cause</th>
+                <th>Owner</th>
+                <th>Unblock Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Security level must be at least "..."</code></td>
+                <td>Security level unset or looser than rule</td>
+                <td>Issue User / Project Admin</td>
+                <td>Update Security Level to the named level (or ask Project Admin for <code>Set Issue Security</code>)</td>
+              </tr>
+              <tr>
+                <td><code>Fail-Closed: project config unavailable...</code></td>
+                <td>Whitelisted project has missing/corrupt config</td>
+                <td>Jira Administrator</td>
+                <td>Open <strong>Rules &amp; Dry-Run</strong> and save config, or toggle <strong>Master Switch</strong> OFF</td>
+              </tr>
+              <tr>
+                <td><code>Fail-Closed: global config unavailable...</code></td>
+                <td><code>wl:v1</code> whitelist missing or corrupted</td>
+                <td>Jira Administrator</td>
+                <td>Open <strong>Dashboard &amp; Health</strong> and save Whitelist</td>
+              </tr>
+              <tr>
+                <td><code>Fail-Closed: unable to verify actor group...</code></td>
+                <td>Jira group API read error on <code>grp</code> rule</td>
+                <td>Issue User / Jira Admin</td>
+                <td>Retry shortly, or inspect <strong>Dashboard &amp; Health</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="section-heading" style="margin-top:64px;">Privacy Notice &amp; Non-PII Bug Report Checklist</h2>
         <div class="note-box">
           <strong>Do NOT Send Sensitive or Personal Data:</strong> SecLevel Guard is built on a Zero-PII architecture. Never send issue <strong>summaries</strong>, <strong>descriptions</strong>, <strong>comments</strong>, user <strong>emails</strong>, <strong>display names</strong>, <strong>usernames</strong>, <strong>account IDs</strong>, API tokens, or unredacted screenshots containing real customer content.
         </div>
@@ -293,7 +336,7 @@
           SecLevel Guard has <strong>zero external servers</strong> — its runtime, UI, and storage are 100% hosted on Atlassian Forge. Platform availability is governed directly by Atlassian Cloud infrastructure.
         </p>
         <ul class="list-clean">
-          <li><strong>Current Release:</strong> <code>v2.0.0</code> (Standard standalone MVP — <strong>Runs on Atlassian</strong> eligible)</li>
+          <li><strong>Current Release:</strong> <code>v2.1.0</code> (Standard standalone MVP — <strong>Runs on Atlassian</strong> eligible)</li>
           <li><strong>Platform Availability:</strong> Monitor live Jira Cloud and Forge runtime status at <a href="https://status.atlassian.com/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:#ffffff;">status.atlassian.com</a></li>
           <li><strong>Change Log Policy:</strong> Release notes and security updates are posted alongside each Atlassian Marketplace version release.</li>
         </ul>
