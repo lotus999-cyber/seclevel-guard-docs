@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support Policy, SLO &amp; Status — SecLevel Guard | LotusGuard Labs</title>
+  <meta name="description" content="Asynchronous written support policy, business-day SLO targets (JST UTC+9), Zero-PII bug report checklist, emergency rollback, and Atlassian Forge service status.">
+  <link rel="icon" type="image/png" href="assets/app-icon-144.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-white: #ffffff;
+      --bg-charcoal: #111110;
+      --bg-card: #f8f8f8;
+      --ink-primary: #111111;
+      --ink-body: #555555;
+      --ink-nav: #333333;
+      --ink-muted: #666666;
+      --ink-table-head: #999999;
+      --ink-on-dark: #ffffff;
+      --ink-on-dark-muted: #888888;
+      --rule-card: #eeeeee;
+      --rule-light: #dddddd;
+      --rule-dark: #222222;
+      --accent-sage: #6d9784;
+      --badge-denied-bg: #263a30;
+      --badge-denied-ink: #78998a;
+      --col-max: 1072px;
+      --ease-out-firm: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background-color: var(--bg-white); color: var(--ink-primary); font-size: 15px; line-height: 22px; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; background-color: var(--bg-card); border: 1px solid var(--rule-card); padding: 1px 6px; }
+    .band-charcoal code { background-color: #1c1c1a; border-color: var(--rule-dark); color: var(--ink-on-dark); }
+
+    .container { width: 100%; max-width: calc(var(--col-max) + 80px); margin: 0 auto; padding: 0 40px; }
+    .site-header { background-color: var(--bg-white); height: 74px; width: 100%; display: flex; align-items: center; }
+    .header-inner { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 56px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 600; line-height: 22px; letter-spacing: -0.36px; height: 44px; }
+    .brand-icon { width: 18px; height: 18px; flex-shrink: 0; }
+    .main-nav { display: flex; align-items: center; gap: 32px; }
+    .nav-link { position: relative; display: inline-flex; align-items: center; height: 44px; font-size: 13px; line-height: 18px; color: var(--ink-nav); transition: color 120ms ease; }
+    .nav-link::after { content: ''; position: absolute; left: 0; bottom: 10px; width: 100%; height: 1px; background-color: var(--ink-primary); transform: scaleX(0); transform-origin: left center; transition: transform 160ms var(--ease-out-firm); }
+    .nav-link:hover, .nav-link[aria-current="page"] { color: var(--ink-primary); }
+    .nav-link:hover::after, .nav-link[aria-current="page"]::after { transform: scaleX(1); }
+
+    .pill { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 30px; font-size: 13px; line-height: 18px; cursor: pointer; white-space: nowrap; }
+    .pill-header { padding: 11px 18px; background-color: var(--ink-primary); color: var(--ink-on-dark); }
+    .pill-header:hover { background-color: #333333; }
+    .pill-dark { padding: 14px 22px; background-color: var(--ink-primary); color: var(--ink-on-dark); }
+    .pill-dark:hover { background-color: #333333; }
+    .pill-outline { padding: 13px 22px; border: 1px solid var(--ink-primary); color: var(--ink-primary); }
+    .pill-outline:hover { background-color: var(--bg-card); }
+
+    .hero { background-color: var(--bg-white); padding: 80px 0 96px; border-bottom: 1px solid var(--rule-light); }
+    .version-tag { display: inline-block; background-color: #1a1a1a; color: #ffffff; font-size: 12px; line-height: 14px; padding: 5px 10px; border-radius: 20px; }
+    .hero-title { margin-top: 24px; font-size: 48px; line-height: 56px; font-weight: 500; letter-spacing: -1.4px; }
+    .hero-sub { margin-top: 20px; max-width: 640px; font-size: 15px; line-height: 22px; color: var(--ink-body); }
+    .hero-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px; }
+
+    .band-white { background-color: var(--bg-white); padding: 96px 0; }
+    .band-charcoal { background-color: var(--bg-charcoal); padding: 96px 0; color: var(--ink-on-dark); }
+    .section-heading { font-size: 32px; line-height: 40px; font-weight: 500; letter-spacing: -0.8px; color: var(--ink-primary); }
+    .band-charcoal .section-heading { color: var(--ink-on-dark); }
+    .section-intro { margin-top: 16px; max-width: 680px; font-size: 15px; line-height: 22px; color: var(--ink-body); }
+    .band-charcoal .section-intro { color: var(--ink-on-dark-muted); }
+
+    .cards-grid { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .info-card { background-color: var(--bg-card); padding: 22px 24px 28px; border-top: 1px solid var(--rule-card); }
+    .sage-dot { display: block; width: 6px; height: 6px; border-radius: 50%; background-color: var(--accent-sage); }
+    .card-title { margin-top: 14px; font-size: 15px; font-weight: 500; color: var(--ink-primary); }
+    .card-copy { margin-top: 10px; font-size: 14px; line-height: 20px; color: var(--ink-body); }
+
+    .scope-table-wrap { margin-top: 40px; width: 100%; overflow-x: auto; }
+    .scope-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+    .scope-table thead th { font-weight: 400; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; text-align: left; color: var(--ink-table-head); padding: 0 16px 14px 0; border-bottom: 1px solid var(--rule-light); }
+    .scope-table tbody td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--rule-light); color: var(--ink-primary); vertical-align: top; }
+    .band-charcoal .scope-table thead th { border-bottom-color: var(--rule-dark); color: var(--ink-on-dark-muted); }
+    .band-charcoal .scope-table tbody td { border-bottom-color: var(--rule-dark); color: var(--ink-on-dark); }
+    .band-charcoal .scope-table tbody td.muted { color: var(--ink-on-dark-muted); }
+
+    .list-clean { margin-top: 24px; list-style: none; display: flex; flex-direction: column; gap: 12px; max-width: 780px; }
+    .list-clean li { padding-left: 18px; position: relative; font-size: 14px; line-height: 21px; color: var(--ink-body); }
+    .list-clean li::before { content: ''; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background-color: var(--accent-sage); }
+    .band-charcoal .list-clean li { color: var(--ink-on-dark-muted); }
+
+    .note-box { margin-top: 32px; background-color: var(--bg-card); border-left: 2px solid var(--accent-sage); padding: 18px 22px; font-size: 14px; line-height: 21px; color: var(--ink-nav); }
+    .code-panel { margin-top: 24px; background-color: var(--bg-card); border: 1px solid var(--rule-card); padding: 20px 24px; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 20px; color: var(--ink-primary); white-space: pre; }
+
+    .status-badge { display: inline-block; background-color: var(--badge-denied-bg); color: var(--badge-denied-ink); font-size: 11px; line-height: 13px; font-weight: 600; padding: 4px 10px; border-radius: 12px; letter-spacing: 0.03em; }
+
+    .site-footer { background-color: var(--bg-white); padding: 80px 0 36px; border-top: 1px solid var(--rule-light); }
+    .footer-links-grid { margin-top: 48px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+    .footer-col-heading { font-size: 14px; font-weight: 500; color: var(--ink-body); margin-bottom: 14px; }
+    .footer-link-list { list-style: none; }
+    .footer-link-list li a { display: inline-block; font-size: 14px; line-height: 29px; color: var(--ink-primary); }
+    .footer-link-list li a:hover { color: var(--ink-body); }
+    .footer-legal-bar { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--rule-light); display: flex; justify-content: space-between; gap: 24px; font-size: 12px; line-height: 16px; color: var(--ink-nav); }
+    .footer-legal-right { white-space: nowrap; display: flex; gap: 8px; }
+
+    @media (max-width: 900px) {
+      .header-inner { padding: 0 20px; }
+      .main-nav { display: none; }
+      .hero-title { font-size: 38px; line-height: 46px; }
+      .cards-grid { gap: 12px; }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 0 20px; }
+      .hero { padding: 56px 0 64px; }
+      .hero-title { font-size: 30px; line-height: 36px; }
+      .band-white, .band-charcoal { padding: 64px 0; }
+      .cards-grid, .footer-links-grid { grid-template-columns: 1fr; }
+      .footer-legal-bar { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="SecLevel Guard Home">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3L4 6.5V12c0 5 3.5 8.5 8 9.5 4.5-1 8-4.5 8-9.5V6.5L12 3z"/>
+          <polyline points="8.5 12.2 10.8 14.5 15.5 9.8"/>
+        </svg>
+        <span>SecLevel Guard</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="index.html" class="nav-link">Overview</a>
+        <a href="privacy.html" class="nav-link">Security &amp; Trust</a>
+        <a href="docs.html" class="nav-link">Documentation</a>
+        <a href="support.html" class="nav-link" aria-current="page">Support</a>
+      </nav>
+      <a href="docs.html" class="pill pill-header">Quickstart</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="version-tag">LotusGuard Labs &middot; Standard MVP Support</span>
+        <h1 class="hero-title">Support Policy, SLO &amp; Status</h1>
+        <p class="hero-sub">
+          SecLevel Guard (Standard standalone edition) provides asynchronous written support on business days (Monday–Friday, excluding publisher holidays, <strong>JST / UTC+9</strong>). Phone support and 24&times;7 SLAs are not included in the Standard edition.
+        </p>
+        <div class="hero-actions">
+          <a href="#intake" class="pill pill-dark">Bug Report Checklist</a>
+          <a href="#status" class="pill pill-outline">Service Status</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-white">
+      <div class="container">
+        <h2 class="section-heading">Support Channels &amp; Business-Day SLO</h2>
+        <div class="cards-grid">
+          <article class="info-card">
+            <span class="sage-dot" aria-hidden="true"></span>
+            <h3 class="card-title">Primary: JSM Customer Portal</h3>
+            <p class="card-copy">Jira Service Management Customer Portal (opening at public Marketplace launch). Preferred channel for structured async ticket triage.</p>
+          </article>
+          <article class="info-card">
+            <span class="sage-dot" aria-hidden="true"></span>
+            <h3 class="card-title">Fallback: Email Support</h3>
+            <p class="card-copy">Asynchronous fallback contact (published in Atlassian Marketplace vendor profile upon release). No personal data or issue summaries.</p>
+          </article>
+          <article class="info-card">
+            <span class="sage-dot" aria-hidden="true"></span>
+            <h3 class="card-title">Operating Hours</h3>
+            <p class="card-copy">Monday–Friday, excluding public holidays, in <strong>JST (UTC+9)</strong>. Standard edition does not include phone or 24&times;7 SLA.</p>
+          </article>
+        </div>
+
+        <div class="scope-table-wrap">
+          <table class="scope-table" aria-label="Asynchronous Response Targets">
+            <thead>
+              <tr>
+                <th>Severity</th>
+                <th>Definition</th>
+                <th>Initial Response Target</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>P1 — Critical</strong></td>
+                <td>Unexpected fail-closed block or outage impacting a production project</td>
+                <td><strong>1 business day</strong> (advise Master Switch OFF immediately)</td>
+              </tr>
+              <tr>
+                <td><strong>P2 — High</strong></td>
+                <td>Trigger auto-apply or validator fails for specific rules/projects without full stoppage</td>
+                <td><strong>2 business days</strong></td>
+              </tr>
+              <tr>
+                <td><strong>P3 — Normal</strong></td>
+                <td>Admin UI questions, Dry-Run guidance, scheme setup, minor UX issues</td>
+                <td><strong>3 business days</strong></td>
+              </tr>
+              <tr>
+                <td><strong>P4 — Question</strong></td>
+                <td>Enhancement requests, roadmap inquiries, edition inquiries</td>
+                <td><strong>5 business days</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-charcoal">
+      <div class="container">
+        <h2 class="section-heading">Supported Scope &amp; Emergency Pause</h2>
+        <div class="scope-table-wrap">
+          <table class="scope-table" aria-label="Supported Scope">
+            <thead>
+              <tr>
+                <th>Environment</th>
+                <th>Status</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Jira Cloud (Company-managed)</td>
+                <td>Supported</td>
+                <td class="muted">Requires active Issue Security Scheme (<code>READY</code>)</td>
+              </tr>
+              <tr>
+                <td>Jira Cloud (Team-managed)</td>
+                <td>Unsupported</td>
+                <td class="muted">Surfaced as <code>TEAM_MANAGED_UNSUPPORTED</code> in Health diagnostics</td>
+              </tr>
+              <tr>
+                <td>Jira Data Center / Server</td>
+                <td>Out of scope</td>
+                <td class="muted">Built exclusively for Atlassian Forge (Cloud)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="list-clean">
+          <li><strong>Emergency Pause (&lt; 30 seconds, zero deploy):</strong> Open <strong>Jira Settings &rarr; Apps &rarr; SecLevel Guard</strong> (Tab 1: <strong>Dashboard &amp; Health</strong>), toggle <strong>Global Master Switch (<code>wl:v1.en</code>)</strong> to <strong>OFF</strong>, and click <strong>Save Whitelist</strong>.</li>
+          <li><strong>Single-Project Isolation:</strong> Remove only the impacted project from <strong>Whitelisted projects</strong> and save, or enable <strong>Project Dry-Run Mode (<code>dryRun</code>)</strong> on Tab 2.</li>
+          <li><strong>Corrupt Whitelist Recovery:</strong> If Tab 1 displays <code>Corrupt Whitelist Detected (wl:v1)</code>, re-select intended projects with Master Switch set as desired and click <strong>Save Whitelist</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="intake" class="band-white">
+      <div class="container">
+        <h2 class="section-heading">Privacy Notice &amp; Non-PII Bug Report Checklist</h2>
+        <div class="note-box">
+          <strong>Do NOT Send Sensitive or Personal Data:</strong> SecLevel Guard is built on a Zero-PII architecture. Never send issue <strong>summaries</strong>, <strong>descriptions</strong>, <strong>comments</strong>, user <strong>emails</strong>, <strong>display names</strong>, <strong>usernames</strong>, <strong>account IDs</strong>, API tokens, or unredacted screenshots containing real customer content.
+        </div>
+        <div class="code-panel">Subject: [SecLevel Guard] &lt;Short technical symptom&gt;
+
+1. Severity: P1 / P2 / P3 / P4
+2. Project Type: Company-managed / Team-managed
+3. Health Diagnostics (Dashboard &amp; Health tab):
+   - Health: HEALTHY / WARN / ERROR
+   - Scheme Status: READY / NO_SECURITY_SCHEME / TEAM_MANAGED_UNSUPPORTED / UNKNOWN
+   - Permissions: All OK / Missing: &lt;permission names&gt;
+   - Stale Level IDs: None / &lt;IDs&gt;
+4. Layer State (Rules &amp; Dry-Run tab):
+   - Master Switch (wl:v1.en): ON / OFF
+   - Optional UIM Layer (uim): ON / OFF
+   - Dry-Run Mode (dryRun): ON / OFF
+   - Rule count / Cooldown (cdSec): &lt;count&gt; / &lt;seconds&gt;
+5. Observed vs Expected Behavior (NO issue text or PII):
+   - Affected rule ID (rid): &lt;e.g., r-conf-guard&gt;
+   - Source (src): trigger_created / trigger_updated / validator / dry_run / admin
+   - Action / Error code (act / err): &lt;e.g., FAIL_SAFE / VALIDATOR_BLOCKED&gt;
+6. Optional Zero-PII CSV Excerpt:
+   timestamp_iso,project_id,issue_id,source,action,rule_id,from_level,to_level,ok,error_code
+   &lt;paste sanitized rows only&gt;</div>
+      </div>
+    </section>
+
+    <section id="status" class="band-charcoal">
+      <div class="container">
+        <span class="status-badge">RUNS ON ATLASSIAN</span>
+        <h2 class="section-heading" style="margin-top:16px;">Service Status</h2>
+        <p class="section-intro">
+          SecLevel Guard has <strong>zero external servers</strong> — its runtime, UI, and storage are 100% hosted on Atlassian Forge. Platform availability is governed directly by Atlassian Cloud infrastructure.
+        </p>
+        <ul class="list-clean">
+          <li><strong>Current Release:</strong> <code>v2.0.0</code> (Standard standalone MVP — <strong>Runs on Atlassian</strong> eligible)</li>
+          <li><strong>Platform Availability:</strong> Monitor live Jira Cloud and Forge runtime status at <a href="https://status.atlassian.com/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:#ffffff;">status.atlassian.com</a></li>
+          <li><strong>Change Log Policy:</strong> Release notes and security updates are posted alongside each Atlassian Marketplace version release.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links-grid">
+        <div>
+          <h3 class="footer-col-heading">Product</h3>
+          <ul class="footer-link-list">
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="privacy.html">Security &amp; Trust</a></li>
+            <li><a href="docs.html">Documentation</a></li>
+            <li><a href="support.html">Support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-heading">Documentation</h3>
+          <ul class="footer-link-list">
+            <li><a href="docs.html#quickstart">Quickstart</a></li>
+            <li><a href="docs.html#uim-off">UIM-OFF Guarantee</a></li>
+            <li><a href="docs.html#limits">Limits &amp; Guardrails</a></li>
+            <li><a href="#status">Status</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-heading">Legal</h3>
+          <ul class="footer-link-list">
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="privacy.html#terms">Terms Summary</a></li>
+            <li><a href="privacy.html#dpa">DPA Note</a></li>
+            <li><a href="privacy.html#disclosure">Vulnerability Disclosure</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-heading">Vendor</h3>
+          <ul class="footer-link-list">
+            <li><a href="index.html">LotusGuard Labs</a></li>
+            <li><a href="support.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-legal-bar">
+        <p>&copy; 2026 LotusGuard Labs. SecLevel Guard is not affiliated with, endorsed by, or sponsored by Atlassian.</p>
+        <div class="footer-legal-right">
+          <a href="privacy.html">Privacy</a><span>&middot;</span>
+          <a href="privacy.html#terms">Terms</a><span>&middot;</span>
+          <a href="support.html">Support</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrator Guide &amp; Quickstart — SecLevel Guard | LotusGuard Labs</title>
+  <meta name="description" content="Administrator setup guide for SecLevel Guard on Jira Cloud: Fail-Closed Issue Security Scheme, Workflow Validator attachment, Admin UI tabs, Dry-Run simulator, and KVS limits.">
+  <link rel="icon" type="image/png" href="assets/app-icon-144.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-white: #ffffff;
+      --bg-charcoal: #111110;
+      --bg-card: #f8f8f8;
+      --ink-primary: #111111;
+      --ink-body: #555555;
+      --ink-nav: #333333;
+      --ink-muted: #666666;
+      --ink-table-head: #999999;
+      --ink-on-dark: #ffffff;
+      --ink-on-dark-muted: #888888;
+      --rule-card: #eeeeee;
+      --rule-light: #dddddd;
+      --rule-dark: #222222;
+      --accent-sage: #6d9784;
+      --col-max: 1072px;
+      --ease-out-firm: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background-color: var(--bg-white); color: var(--ink-primary); font-size: 15px; line-height: 22px; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; height: auto; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; background-color: var(--bg-card); border: 1px solid var(--rule-card); padding: 1px 6px; }
+    .band-charcoal code { background-color: #1c1c1a; border-color: var(--rule-dark); color: var(--ink-on-dark); }
+
+    .container { width: 100%; max-width: calc(var(--col-max) + 80px); margin: 0 auto; padding: 0 40px; }
+    .site-header { background-color: var(--bg-white); height: 74px; width: 100%; display: flex; align-items: center; }
+    .header-inner { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 56px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 600; line-height: 22px; letter-spacing: -0.36px; height: 44px; }
+    .brand-icon { width: 18px; height: 18px; flex-shrink: 0; }
+    .main-nav { display: flex; align-items: center; gap: 32px; }
+    .nav-link { position: relative; display: inline-flex; align-items: center; height: 44px; font-size: 13px; line-height: 18px; color: var(--ink-nav); transition: color 120ms ease; }
+    .nav-link::after { content: ''; position: absolute; left: 0; bottom: 10px; width: 100%; height: 1px; background-color: var(--ink-primary); transform: scaleX(0); transform-origin: left center; transition: transform 160ms var(--ease-out-firm); }
+    .nav-link:hover, .nav-link[aria-current="page"] { color: var(--ink-primary); }
+    .nav-link:hover::after, .nav-link[aria-current="page"]::after { transform: scaleX(1); }
+
+    .pill { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 30px; font-size: 13px; line-height: 18px; cursor: pointer; white-space: nowrap; }
+    .pill-header { padding: 11px 18px; background-color: var(--ink-primary); color: var(--ink-on-dark); }
+    .pill-header:hover { background-color: #333333; }
+    .pill-dark { padding: 14px 22px; background-color: var(--ink-primary); color: var(--ink-on-dark); }
+    .pill-dark:hover { background-color: #333333; }
+    .pill-outline { padding: 13px 22px; border: 1px solid var(--ink-primary); color: var(--ink-primary); }
+    .pill-outline:hover { background-color: var(--bg-card); }
+
+    .hero { background-color: var(--bg-white); padding: 80px 0 96px; border-bottom: 1px solid var(--rule-light); }
+    .version-tag { display: inline-block; background-color: #1a1a1a; color: #ffffff; font-size: 12px; line-height: 14px; padding: 5px 10px; border-radius: 20px; }
+    .hero-title { margin-top: 24px; font-size: 48px; line-height: 56px; font-weight: 500; letter-spacing: -1.4px; }
+    .hero-sub { margin-top: 20px; max-width: 620px; font-size: 15px; line-height: 22px; color: var(--ink-body); }
+    .hero-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px; }
+
+    .band-white { background-color: var(--bg-white); padding: 96px 0; }
+    .band-charcoal { background-color: var(--bg-charcoal); padding: 96px 0; color: var(--ink-on-dark); }
+    .section-heading { font-size: 32px; line-height: 40px; font-weight: 500; letter-spacing: -0.8px; color: var(--ink-primary); }
+    .band-charcoal .section-heading { color: var(--ink-on-dark); }
+    .section-intro { margin-top: 16px; max-width: 680px; font-size: 15px; line-height: 22px; color: var(--ink-body); }
+    .band-charcoal .section-intro { color: var(--ink-on-dark-muted); }
+
+    .steps-grid { margin-top: 48px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .step-card { border: 1px solid var(--rule-light); padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+    .sage-dot { display: block; width: 6px; height: 6px; border-radius: 50%; background-color: var(--accent-sage); }
+    .step-title { font-size: 18px; line-height: 24px; font-weight: 500; color: var(--ink-primary); }
+    .step-body { font-size: 14px; line-height: 21px; color: var(--ink-body); }
+
+    .shot-block { margin-top: 56px; }
+    .shot-label { font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-on-dark-muted); }
+    .shot-title { margin-top: 6px; font-size: 20px; line-height: 26px; font-weight: 500; color: var(--ink-on-dark); }
+    .shot-caption { margin-top: 8px; font-size: 14px; line-height: 20px; color: var(--ink-on-dark-muted); max-width: 720px; }
+    .shot-frame { margin-top: 18px; background-color: var(--bg-white); border: 1px solid var(--rule-dark); padding: 12px; }
+    .shot-frame img { width: 100%; }
+
+    .scope-table-wrap { margin-top: 40px; width: 100%; overflow-x: auto; }
+    .scope-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+    .scope-table thead th { font-weight: 400; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; text-align: left; color: var(--ink-table-head); padding: 0 16px 14px 0; border-bottom: 1px solid var(--rule-light); }
+    .scope-table tbody td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--rule-light); color: var(--ink-primary); vertical-align: top; }
+
+    .note-box { margin-top: 32px; background-color: var(--bg-card); border-left: 2px solid var(--accent-sage); padding: 18px 22px; font-size: 14px; line-height: 21px; color: var(--ink-nav); }
+
+    .site-footer { background-color: var(--bg-white); padding: 80px 0 36px; border-top: 1px solid var(--rule-light); }
+    .footer-links-grid { margin-top: 48px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+    .footer-col-heading { font-size: 14px; font-weight: 500; color: var(--ink-body); margin-bottom: 14px; }
+    .footer-link-list { list-style: none; }
+    .footer-link-list li a { display: inline-block; font-size: 14px; line-height: 29px; color: var(--ink-primary); }
+    .footer-link-list li a:hover { color: var(--ink-body); }
+    .footer-legal-bar { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--rule-light); display: flex; justify-content: space-between; gap: 24px; font-size: 12px; line-height: 16px; color: var(--ink-nav); }
+    .footer-legal-right { white-space: nowrap; display: flex; gap: 8px; }
+
+    @media (max-width: 900px) {
+      .header-inner { padding: 0 20px; }
+      .main-nav { display: none; }
+      .hero-title { font-size: 38px; line-height: 46px; }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 0 20px; }
+      .hero { padding: 56px 0 64px; }
+      .hero-title { font-size: 30px; line-height: 36px; }
+      .band-white, .band-charcoal { padding: 64px 0; }
+      .steps-grid, .footer-links-grid { grid-template-columns: 1fr; }
+      .footer-legal-bar { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="SecLevel Guard Home">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3L4 6.5V12c0 5 3.5 8.5 8 9.5 4.5-1 8-4.5 8-9.5V6.5L12 3z"/>
+          <polyline points="8.5 12.2 10.8 14.5 15.5 9.8"/>
+        </svg>
+        <span>SecLevel Guard</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="index.html" class="nav-link">Overview</a>
+        <a href="privacy.html" class="nav-link">Security &amp; Trust</a>
+        <a href="docs.html" class="nav-link" aria-current="page">Documentation</a>
+        <a href="support.html" class="nav-link">Support</a>
+      </nav>
+      <a href="support.html" class="pill pill-header">Support</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="version-tag">Standard MVP &middot; Company-Managed Jira Cloud</span>
+        <h1 class="hero-title">Administrator Guide &amp; Quickstart</h1>
+        <p class="hero-sub">
+          Configure Fail-Closed issue security enforcement in minutes. All rules, strictness ranks, and dry-run simulations live in one native UI Kit 2 Admin Page inside Jira Settings.
+        </p>
+        <div class="hero-actions">
+          <a href="#quickstart" class="pill pill-dark">Setup Steps</a>
+          <a href="#limits" class="pill pill-outline">Limits &amp; Guardrails</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart" class="band-white">
+      <div class="container">
+        <h2 class="section-heading">4-Step Fail-Closed Setup</h2>
+        <p class="section-intro">
+          Jira Issue Security Schemes are supported on <strong>company-managed</strong> projects. Team-managed projects are flagged automatically as <code>TEAM_MANAGED_UNSUPPORTED</code> in Health diagnostics.
+        </p>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="sage-dot" aria-hidden="true"></span>
+            <h3 class="step-title">1. Create a Fail-Closed Security Scheme</h3>
+            <p class="step-body">
+              In <strong>Jira Settings &rarr; Issues &rarr; Issue security schemes</strong>, create levels ordered from least strict to most strict (for example: <code>Internal</code>, <code>Confidential</code>, <code>Strict-Confidential</code>). Set the <strong>most restrictive level as Default</strong> and grant the app role (<code>atlassian-addons-project-access</code>) access so automated assignment succeeds. Attach the scheme to your company-managed project.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="sage-dot" aria-hidden="true"></span>
+            <h3 class="step-title">2. Whitelist Project &amp; Verify Health</h3>
+            <p class="step-body">
+              Open <strong>Jira Settings &rarr; Apps &rarr; SecLevel Guard</strong> (Tab 1: <strong>Dashboard &amp; Health</strong>). Toggle <strong>Global Master Switch (<code>wl:v1.en</code>)</strong> to <strong>ON</strong>, add your project, and click <strong>Save Whitelist</strong>. Confirm status shows <code>HEALTHY</code>, <code>READY</code>, and <code>All OK</code>.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="sage-dot" aria-hidden="true"></span>
+            <h3 class="step-title">3. Rank Strictness, Add Rules &amp; Dry-Run</h3>
+            <p class="step-body">
+              On Tab 2 (<strong>Rules &amp; Dry-Run</strong>), order <code>rank[0]</code> (least strict) through <code>rank[n-1]</code> (most strict). Define rules with priority <code>p</code> (<strong>lower integer wins</strong>), overwrite flag <code>ow</code> (<code>false</code> protects stricter levels), and conditions (<code>it</code>, <code>grp</code>, <code>lbl</code>). Leave <code>grp</code> empty to skip group API calls. Click <strong>Run Dry-Run</strong> to preview decisions safely with zero issue mutations, then click <strong>Save Configuration</strong>.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="sage-dot" aria-hidden="true"></span>
+            <h3 class="step-title">4. Attach the Workflow Validator</h3>
+            <p class="step-body">
+              In <strong>Project Settings &rarr; Workflows</strong>, edit target transitions and add validator <strong>SecLevel Guard Security Level Validator</strong>, then publish the workflow. Unset or under-classified issues are blocked synchronously with:<br>
+              <code>Security level must be at least "Confidential" (rule: r-conf-guard).</code>
+            </p>
+          </article>
+        </div>
+
+        <div id="uim-off" class="note-box">
+          <strong>UIM-OFF Defense Guarantee:</strong> The optional UI Modifications layer (<code>uim</code>) only assists create-issue form display and is <strong>OFF by default</strong>. Core enforcement — Issue Event Triggers (<code>created</code> / <code>updated</code>), Anti-Downgrade Protection, and the synchronous Workflow Validator — runs at 100% effectiveness even when UIM is turned OFF.
+        </div>
+      </div>
+    </section>
+
+    <section class="band-charcoal">
+      <div class="container">
+        <h2 class="section-heading">Admin Page Walkthrough</h2>
+        <p class="section-intro">
+          Sanitized captures of the three native UI Kit 2 tabs running inside Jira Cloud.
+        </p>
+
+        <div class="shot-block">
+          <div class="shot-label">Tab 1 &middot; Dashboard &amp; Health</div>
+          <h3 class="shot-title">Master Switch, Whitelist &amp; Live Diagnostics</h3>
+          <p class="shot-caption">Centralized Master Switch (<code>wl:v1.en</code>), whitelist capacity indicator, daily UTC audit counters including overflow (<code>ovf</code>), and per-project scheme/permission health checks.</p>
+          <div class="shot-frame">
+            <img src="assets/screenshots/01-dashboard-health.png" alt="SecLevel Guard Dashboard and Health tab showing Master ON, whitelist, audit counters, and HEALTHY READY project status" width="1024" height="641">
+          </div>
+        </div>
+
+        <div class="shot-block">
+          <div class="shot-label">Tab 2 &middot; Rules &amp; Dry-Run</div>
+          <h3 class="shot-title">Strictness Rank &amp; Priority-Ordered Rules</h3>
+          <p class="shot-caption">Optional UIM toggle shown OFF alongside live UIM/KVS budget meters, strictness rank ordering (<code>rank[0]</code> &rarr; <code>rank[2]</code>), and Guard Rules with explicit overwrite flags (<code>ow:true</code> / <code>ow:false</code>).</p>
+          <div class="shot-frame">
+            <img src="assets/screenshots/02-rules-strictness-rank.png" alt="SecLevel Guard Rules and Dry-Run tab showing strictness rank order, rules table, and Add New Guard Rule form" width="1024" height="875">
+          </div>
+        </div>
+
+        <div class="shot-block">
+          <div class="shot-label">Tab 2 &middot; Dry-Run Simulator</div>
+          <h3 class="shot-title">Harmless Dry-Run Simulation Report</h3>
+          <p class="shot-caption">Evaluate up to 50 recent issues against saved or draft rules before rollout — strictly zero issue mutations.</p>
+          <div class="shot-frame">
+            <img src="assets/screenshots/03-dry-run-simulation.png" alt="Dry-Run Simulation Report showing NOOP_MATCHED and NOOP_NO_RULE outcomes with zero issue mutations" width="1002" height="298">
+          </div>
+        </div>
+
+        <div class="shot-block">
+          <div class="shot-label">Tab 3 &middot; Audit Log &amp; Docs</div>
+          <h3 class="shot-title">Zero-PII Audit Log &amp; CSV Export</h3>
+          <p class="shot-caption">Only the 10 allowlisted technical columns (<code>ts</code>, <code>pid</code>, <code>iid</code>, <code>src</code>, <code>act</code>, <code>rid</code>, <code>from</code>, <code>to</code>, <code>ok</code>, <code>err</code>) are persisted and exported via <strong>Export Zero-PII CSV</strong>.</p>
+          <div class="shot-frame">
+            <img src="assets/screenshots/04-zero-pii-audit-log.png" alt="Zero-PII Audit Log showing allowlisted columns and Guardrails and Architecture Reference" width="1024" height="512">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="limits" class="band-white">
+      <div class="container">
+        <h2 class="section-heading">Operational Limits &amp; Guardrails</h2>
+        <p class="section-intro">
+          Hard caps keep every configuration and audit shard safely below Atlassian Forge KVS's <code>240 KiB</code> raw value limit.
+        </p>
+        <div class="scope-table-wrap">
+          <table class="scope-table" aria-label="SecLevel Guard Limits">
+            <thead>
+              <tr>
+                <th>Setting</th>
+                <th>Warning</th>
+                <th>Hard Limit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Whitelisted projects (<code>wl:v1</code>)</td><td><code>20</code></td><td><code>50</code></td></tr>
+              <tr><td>Rules per project</td><td><code>20</code></td><td><code>50</code></td></tr>
+              <tr><td>Issue types per rule (<code>it</code>)</td><td>&mdash;</td><td><code>15</code></td></tr>
+              <tr><td>Groups per rule (<code>grp</code>)</td><td>&mdash;</td><td><code>10</code></td></tr>
+              <tr><td>Labels per rule (<code>lbl</code>)</td><td>&mdash;</td><td><code>20</code></td></tr>
+              <tr><td>Total conditions per rule (<code>it + grp + lbl</code>)</td><td><code>15</code></td><td>&mdash;</td></tr>
+              <tr><td>Security level rank entries (<code>rank</code>)</td><td><code>30</code></td><td><code>50</code></td></tr>
+              <tr><td>Optional UIM active rules per project</td><td><code>10</code></td><td><code>20</code></td></tr>
+              <tr><td>Optional UIM serialized payload per project</td><td>&mdash;</td><td><code>40,000</code> chars (platform cap <code>50,000</code>)</td></tr>
+              <tr><td>Self-update cooldown (<code>cdSec</code>)</td><td>Rec <code>15s</code></td><td><code>0s – 30s</code></td></tr>
+              <tr><td>Project config JSON size</td><td>&mdash;</td><td><code>180 KiB</code> UTF-8 (platform cap <code>240 KiB</code>)</td></tr>
+              <tr><td>Daily audit shard retention / FIFO</td><td>&mdash;</td><td><code>30</code> days; <code>2,000</code> rows <strong>and</strong> <code>180 KiB</code> UTF-8</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-box">
+          <strong>Emergency Pause (Zero Deploy):</strong> To immediately pause enforcement across all projects, toggle <strong>Global Master Switch (<code>wl:v1.en</code>)</strong> to <strong>OFF</strong> on Tab 1 and click <strong>Save Whitelist</strong>. Triggers skip with zero Jira calls and the Workflow Validator allows transitions while keeping saved rules intact.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links-grid">
+        <div>
+          <h3 class="footer-col-heading">Product</h3>
+          <ul class="footer-link-list">
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="privacy.html">Security &amp; Trust</a></li>
+            <li><a href="docs.html">Documentation</a></li>
+            <li><a href="support.html">Support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-heading">Documentation</h3>
+          <ul class="footer-link-list">
+            <li><a href="#quickstart">Quickstart</a></li>
+            <li><a href="#uim-off">UIM-OFF Guarantee</a></li>
+            <li><a href="#limits">Limits &amp; Guardrails</a></li>
+            <li><a href="support.html#status">Status</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-heading">Legal</h3>
+          <ul class="footer-link-list">
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="privacy.html#terms">Terms Summary</a></li>
+            <li><a href="privacy.html#dpa">DPA Note</a></li>
+            <li><a href="privacy.html#disclosure">Vulnerability Disclosure</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-heading">Vendor</h3>
+          <ul class="footer-link-list">
+            <li><a href="index.html">LotusGuard Labs</a></li>
+            <li><a href="support.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-legal-bar">
+        <p>&copy; 2026 LotusGuard Labs. SecLevel Guard is not affiliated with, endorsed by, or sponsored by Atlassian.</p>
+        <div class="footer-legal-right">
+          <a href="privacy.html">Privacy</a><span>&middot;</span>
+          <a href="privacy.html#terms">Terms</a><span>&middot;</span>
+          <a href="support.html">Support</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
